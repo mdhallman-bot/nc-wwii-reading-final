@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 9: World War II — Bilingual CFA / Evaluación Bilingüe</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:        #1a2e4a;
+    --blue:        #2c5282;
+    --blue-lt:     #3a7abf;
+    --gold:        #c8922a;
+    --green:       #276749;
+    --green-lt:    #e8f5ee;
+    --cream:       #faf8f3;
+    --gray-1:      #f4f1eb;
+    --gray-2:      #e8e4da;
+    --gray-3:      #c8c0b0;
+    --gray-4:      #8a7f70;
+    --text:        #1c1a16;
+    --text-lt:     #4a4540;
+    --correct-bg:  #d4edda;
+    --correct-bdr: #28a745;
+    --wrong-bg:    #f8d7da;
+    --wrong-bdr:   #dc3545;
+    --neutral-bg:  #eef4fb;
+    --en-bg:       #eef4fb;
+    --es-bg:       #e8f5ee;
+    --en-accent:   #2c5282;
+    --es-accent:   #276749;
+    --font-serif:  'Merriweather', Georgia, serif;
+    --font-sans:   'Source Sans 3', 'Segoe UI', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--cream);
+    padding-bottom: 60px;
+  }
+
+  /* ── STICKY NAV ── */
+  .sticky-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    color: white;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    gap: 12px; flex-wrap: wrap;
+  }
+  .sticky-nav .nav-title { font-family: var(--font-serif); font-size: 12px; font-weight: 700; opacity: 0.9; }
+  .sticky-nav .nav-title span { display: block; font-size: 10px; opacity: 0.65; font-family: var(--font-sans); font-weight: 400; }
+  .sticky-nav .nav-score {
+    font-size: 13px; font-weight: 600;
+    background: rgba(255,255,255,0.15);
+    padding: 4px 14px; border-radius: 20px; min-width: 170px; text-align: center;
+  }
+  .sticky-nav .nav-links { display: flex; gap: 10px; align-items: center; }
+  .sticky-nav a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 4px; transition: background 0.15s, color 0.15s;
+  }
+  .sticky-nav a:hover { background: rgba(255,255,255,0.15); color: white; }
+  .progress-wrap { background: rgba(255,255,255,0.15); border-radius: 10px; height: 6px; width: 120px; overflow: hidden; }
+  .progress-bar { background: var(--gold); height: 100%; border-radius: 10px; transition: width 0.4s ease; width: 0%; }
+
+  /* ── PAGE ── */
+  .page { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--navy); color: white;
+    padding: 28px 40px 24px;
+    border-bottom: 5px solid var(--gold);
+  }
+  .masthead-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .masthead h1 { font-family: var(--font-serif); font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
+  .masthead h1 span { display: block; font-size: 14px; font-weight: 400; opacity: 0.75; font-family: var(--font-sans); margin-top: 2px; }
+  .bilingual-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--gold); color: white;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px; margin-bottom: 16px;
+  }
+  .student-fields { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+  .field-group { display: flex; flex-direction: column; gap: 4px; }
+  .field-group label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .field-group input {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px; padding: 7px 10px; color: white;
+    font-family: var(--font-sans); font-size: 14px; outline: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .field-group input::placeholder { color: rgba(255,255,255,0.35); }
+  .field-group input:focus { border-color: var(--gold); background: rgba(255,255,255,0.15); }
+
+  /* ── PDF SCORE BAR (print only) ── */
+  #pdf-score-bar { display: none; }
+  @media print {
+    #pdf-score-bar {
+      display: flex !important; justify-content: space-between; align-items: center;
+      margin-top: 16px; padding: 10px 16px;
+      background: rgba(255,255,255,0.15); border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.3);
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .pdf-score-left, .pdf-score-right { display: flex; flex-direction: column; gap: 2px; }
+    .pdf-score-right { text-align: right; }
+    .pdf-score-label { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+    .pdf-score-num { font-size: 22px; font-weight: 700; color: var(--gold); line-height: 1; }
+    .pdf-score-band { font-size: 13px; font-weight: 700; color: white; }
+  }
+
+  /* ── SECTION DIVIDERS ── */
+  .section-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 28px 0 16px; padding-bottom: 8px;
+    border-bottom: 2px solid var(--blue);
+  }
+  .section-divider .icon { font-size: 16px; }
+  .section-divider h2 { font-family: var(--font-sans); font-size: 15px; font-weight: 700; color: var(--blue); letter-spacing: 0.02em; text-transform: uppercase; }
+  .section-divider h2 span { display: block; font-size: 12px; font-weight: 400; color: var(--green); text-transform: none; letter-spacing: 0; }
+  .section-divider.gold { border-bottom-color: var(--gold); }
+  .section-divider.gold h2 { color: var(--gold); }
+
+  /* ── VOCAB SECTION ── */
+  #vocab-section {
+    background: #fffdf5; border: 1px solid #e8d9a0; border-left: 5px solid var(--gold);
+    border-radius: 6px; padding: 20px 24px; margin-top: 20px;
+  }
+  .vocab-intro { font-size: 12.5px; color: var(--text-lt); font-style: italic; margin-bottom: 14px; }
+  .vocab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 16px; }
+  .vocab-item { background: white; border: 1px solid #e8d9a0; border-radius: 5px; padding: 8px 12px; }
+  .vocab-word { font-weight: 700; font-size: 13px; color: var(--navy); display: block; margin-bottom: 2px; }
+  .vocab-def-en { font-size: 12px; color: var(--text-lt); line-height: 1.4; display: block; }
+  .vocab-def-es { font-size: 12px; color: var(--green); line-height: 1.4; display: block; font-style: italic; }
+
+  /* ── INFO TABLES ── */
+  .info-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .info-table th { background: var(--blue); color: white; padding: 7px 12px; text-align: left; font-weight: 600; font-size: 12px; letter-spacing: 0.04em; }
+  .info-table td { padding: 7px 12px; border-bottom: 1px solid var(--gray-2); vertical-align: top; }
+  .info-table tr:nth-child(even) td { background: var(--gray-1); }
+  .info-table .std-code { font-weight: 700; color: var(--blue); white-space: nowrap; }
+  .info-table .dok-q { color: var(--text-lt); font-size: 12px; }
+  .info-table td span { display: block; font-size: 11.5px; color: var(--green); font-style: italic; margin-top: 2px; }
+
+  /* ── BILINGUAL SOURCE BOX ── */
+  .source-box {
+    border-radius: 6px; border: 1px solid var(--gray-2);
+    overflow: hidden; margin: 20px 0 12px;
+  }
+  .source-header {
+    background: var(--navy); color: white; padding: 10px 18px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  }
+  .source-header-left .source-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
+  .source-header-left .source-title { font-family: var(--font-serif); font-size: 13px; font-weight: 700; line-height: 1.4; }
+  .source-header-right .source-title-es { font-family: var(--font-serif); font-size: 13px; font-weight: 700; line-height: 1.4; color: rgba(255,255,255,0.8); font-style: italic; }
+
+  .source-columns { display: grid; grid-template-columns: 1fr 1fr; }
+
+  .source-col { padding: 14px 18px; }
+  .source-col.en { background: var(--en-bg); border-right: 2px solid var(--gray-2); }
+  .source-col.es { background: var(--es-bg); }
+
+  .source-col-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 5px;
+  }
+  .source-col.en .source-col-label { color: var(--en-accent); }
+  .source-col.es .source-col-label { color: var(--es-accent); }
+
+  .source-context {
+    font-size: 12px; font-style: italic; color: var(--text-lt);
+    border-left: 3px solid var(--gray-3); padding-left: 10px; margin-bottom: 10px; line-height: 1.5;
+  }
+  .source-col.es .source-context { color: #2d6b50; border-left-color: #7ec8a0; }
+  .source-body {
+    font-family: var(--font-serif); font-size: 13px; line-height: 1.75; color: var(--text);
+    background: white; border-radius: 4px; padding: 12px 14px;
+    border: 1px solid #dce8f5;
+  }
+  .source-col.es .source-body { border-color: #b8dfc8; }
+
+  /* ── QUESTION BLOCKS ── */
+  .question-block {
+    background: white; border: 1px solid var(--gray-2);
+    border-radius: 6px; overflow: hidden; margin: 12px 0;
+    transition: box-shadow 0.2s;
+  }
+  .question-block:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .question-block.answered-correct { border-color: var(--correct-bdr); }
+  .question-block.answered-wrong { border-color: var(--wrong-bdr); }
+
+  .question-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--gray-2);
+  }
+  .question-lang { padding: 12px 16px 10px; }
+  .question-lang.en { background: var(--en-bg); border-right: 2px solid var(--gray-2); }
+  .question-lang.es { background: var(--es-bg); }
+
+  .question-meta { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-4); margin-bottom: 6px; }
+  .question-stem { font-size: 14px; font-weight: 600; color: var(--navy); line-height: 1.5; }
+  .question-lang.es .question-stem { color: var(--green); }
+
+  /* ── CHOICES ── */
+  .choices-section { padding: 14px 16px 12px; }
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 14px; border: 1.5px solid var(--gray-2);
+    border-radius: 6px; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    background: white; text-align: left; width: 100%;
+    font-family: var(--font-sans); font-size: 13.5px; line-height: 1.5; color: var(--text);
+  }
+  .choice:hover:not(:disabled) { border-color: var(--blue-lt); background: var(--neutral-bg); transform: translateX(2px); }
+  .choice:disabled { cursor: default; transform: none; }
+  .choice-letter {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--gray-1); border: 1.5px solid var(--gray-3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--text-lt); margin-top: 1px;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .choice-text-en { flex: 1; }
+  .choice-text-es { font-size: 12px; color: var(--green); font-style: italic; display: block; margin-top: 3px; }
+
+  /* Selected states */
+  .choice.selected-pending { border-color: var(--blue-lt); background: var(--neutral-bg); }
+  .choice.selected-pending .choice-letter { background: var(--blue); border-color: var(--blue); color: white; }
+  .choice.selected-correct { border-color: var(--correct-bdr); background: var(--correct-bg); }
+  .choice.selected-correct .choice-letter { background: var(--correct-bdr); border-color: var(--correct-bdr); color: white; }
+  .choice.selected-wrong { border-color: var(--wrong-bdr); background: var(--wrong-bg); }
+  .choice.selected-wrong .choice-letter { background: var(--wrong-bdr); border-color: var(--wrong-bdr); color: white; }
+  .choice.reveal-correct { border-color: var(--correct-bdr); background: #f0fff4; }
+  .choice.reveal-correct .choice-letter { background: var(--correct-bdr); border-color: var(--correct-bdr); color: white; }
+
+  .feedback { margin-top: 10px; font-size: 12.5px; font-weight: 600; display: none; align-items: center; gap: 6px; }
+  .feedback.show { display: flex; }
+  .feedback.correct { color: #1a6b35; }
+  .feedback.wrong { color: #9b1c2a; }
+  .feedback .es-fb { font-style: italic; color: inherit; opacity: 0.8; margin-left: 4px; }
+
+  /* ── SCORE SUMMARY ── */
+  #score-summary {
+    display: none; background: var(--navy); color: white;
+    border-radius: 8px; padding: 28px 32px; margin: 28px 0; text-align: center;
+  }
+  #score-summary.show { display: block; }
+  #score-summary h3 { font-family: var(--font-serif); font-size: 20px; margin-bottom: 4px; }
+  #score-summary h3 span { display: block; font-size: 13px; font-style: italic; opacity: 0.7; font-family: var(--font-sans); margin-top: 2px; }
+  .score-display { font-family: var(--font-serif); font-size: 52px; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 8px; }
+  .score-fraction { font-size: 18px; color: rgba(255,255,255,0.7); margin-bottom: 16px; }
+  .score-band { display: inline-block; padding: 6px 20px; border-radius: 20px; font-weight: 700; font-size: 15px; letter-spacing: 0.05em; }
+  .band-a { background: #28a745; color: white; }
+  .band-b { background: #3a7abf; color: white; }
+  .band-c { background: #e6a817; color: white; }
+  .band-d { background: #e67417; color: white; }
+  .band-f { background: #dc3545; color: white; }
+
+  /* ── BANDS TABLE ── */
+  .bands-table { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+  .band-cell { flex: 1; min-width: 100px; border-radius: 5px; padding: 10px 12px; text-align: center; }
+  .band-cell .grade { font-weight: 700; font-size: 13px; }
+  .band-cell .pct { font-size: 12px; margin-top: 2px; }
+  .band-cell.a { background: #d4edda; color: #155724; }
+  .band-cell.b { background: #cce5ff; color: #004085; }
+  .band-cell.c { background: #fff3cd; color: #856404; }
+  .band-cell.d { background: #ffd9b3; color: #7a3800; }
+  .band-cell.f { background: #f8d7da; color: #721c24; }
+
+  /* ── BUTTONS ── */
+  .btn-row { display: flex; gap: 12px; margin: 24px 0 8px; flex-wrap: wrap; }
+  .btn { padding: 11px 24px; border-radius: 6px; font-family: var(--font-sans); font-size: 14px; font-weight: 700; letter-spacing: 0.03em; cursor: pointer; border: none; transition: opacity 0.15s, transform 0.1s, box-shadow 0.15s; }
+  .btn:hover { opacity: 0.88; transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,0.18); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary { background: var(--blue); color: white; }
+  .btn-gold { background: var(--gold); color: white; }
+  .btn-outline { background: white; color: var(--blue); border: 2px solid var(--blue); }
+  .btn span { display: block; font-size: 11px; font-weight: 400; opacity: 0.8; font-style: italic; }
+
+  /* ── SCROLL TO TOP ── */
+  #scroll-top {
+    position: fixed; bottom: 28px; right: 28px; background: var(--navy); color: white;
+    width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; cursor: pointer; opacity: 0; transition: opacity 0.3s;
+    font-size: 18px; box-shadow: 0 3px 10px rgba(0,0,0,0.25); z-index: 99; border: none;
+  }
+  #scroll-top.visible { opacity: 1; }
+
+  .sep { border: none; border-top: 1px solid var(--gray-2); margin: 24px 0; }
+
+  /* ── PRINT ── */
+  @media print {
+    .sticky-nav, .btn-row, .btn { display: none !important; }
+    body { background: white; font-size: 12px; padding-bottom: 0; }
+    .masthead { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .source-box, .source-col.en, .source-col.es, .question-lang.en, .question-lang.es,
+    .band-cell, #score-summary.show { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .question-block { break-inside: avoid; }
+    .source-box { break-inside: avoid; }
+    .feedback.show { display: flex !important; }
+    #score-summary.show { display: block !important; }
+    .page { max-width: 100%; padding: 0 10px; }
+    .section-page-break { page-break-before: always; }
+    .choice.selected-correct, .choice.selected-wrong, .choice.reveal-correct,
+    .choice.selected-pending { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <div>
+    <span class="nav-title">Unit 9: WWII CFA
+      <span>Bilingual Edition / Edición Bilingüe</span>
+    </span>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <span class="nav-score" id="nav-score">0 / 15 answered · respondidas</span>
+  </div>
+  <div class="nav-links">
+    <a href="#vocab-section">📖 Vocab</a>
+    <a href="#score-summary">📊 Score</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="masthead-tag">APS High School Social Studies · History Standard 1.2</div>
+    <div class="bilingual-badge">🌐 Bilingual Edition / Edición Bilingüe</div>
+    <h1>Unit 9: World War II — Common Formative Assessment
+      <span>Unidad 9: La Segunda Guerra Mundial — Evaluación Formativa Común</span>
+    </h1>
+    <div class="student-fields" style="margin-top:16px;">
+      <div class="field-group">
+        <label>Name / Nombre</label>
+        <input type="text" id="student-name" placeholder="First Last / Nombre Apellido">
+      </div>
+      <div class="field-group">
+        <label>Date / Fecha</label>
+        <input type="text" id="student-date" placeholder="MM/DD/YYYY">
+      </div>
+      <div class="field-group">
+        <label>Period / Período</label>
+        <input type="text" id="student-period" placeholder="Period #">
+      </div>
+    </div>
+    <div id="pdf-score-bar">
+      <div class="pdf-score-left">
+        <span class="pdf-score-label">MC Score / Puntuación</span>
+        <span class="pdf-score-num" id="pdf-score-num">Not yet submitted</span>
+      </div>
+      <div class="pdf-score-right">
+        <span class="pdf-score-label">Performance Band / Nivel</span>
+        <span class="pdf-score-band" id="pdf-score-band">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOCAB -->
+  <div id="vocab-section">
+    <div class="section-divider gold" style="margin-top:20px;">
+      <span class="icon">📖</span>
+      <h2>Key Vocabulary — Word Bank / Vocabulario Clave — Banco de Palabras</h2>
+    </div>
+    <p class="vocab-intro">Use these words throughout the assessment. Words marked ★ appear in the sources. &nbsp;|&nbsp; <em>Usa estas palabras durante la evaluación. Las palabras con ★ aparecen en las fuentes.</em></p>
+    <div class="vocab-grid">
+      <div class="vocab-item">
+        <span class="vocab-word">Fascism ★ / Fascismo ★</span>
+        <span class="vocab-def-en">A government where one leader has total power, using nationalism and fear</span>
+        <span class="vocab-def-es">Un gobierno donde un líder tiene poder total, usando el nacionalismo y el miedo</span>
+      </div>
+      <div class="vocab-item">
+        <span class="vocab-word">Propaganda ★</span>
+        <span class="vocab-def-en">Information (often misleading) used by a government to influence people</span>
+        <span class="vocab-def-es">Información (a menudo engañosa) usada por un gobierno para influir en las personas</span>
+      </div>
+      <div class="vocab-item">
+        <span class="vocab-word">Genocide ★ / Genocidio ★</span>
+        <span class="vocab-def-en">The deliberate killing of a large group because of race, religion, or ethnicity</span>
+        <span class="vocab-def-es">El asesinato deliberado de un grupo grande por su raza, religión o etnia</span>
+      </div>
+      <div class="vocab-item">
+        <span class="vocab-word">Holocaust ★ / Holocausto ★</span>
+        <span class="vocab-def-en">The systematic murder of six million Jews and millions of others by Nazi Germany</span>
+        <span class="vocab-def-es">El asesinato sistemático de seis millones de judíos y millones de otras personas por la Alemania Nazi</span>
+      </div>
+      <div class="vocab-item">
+        <span class="vocab-word">Appeasement ★ / Apaciguamiento ★</span>
+        <span class="vocab-def-en">Giving in to demands to avoid conflict; early response to Hitler</span>
+        <span class="vocab-def-es">Ceder ante las exigencias para evitar un conflicto; respuesta inicial ante Hitler</span>
+      </div>
+      <div class="vocab-item">
+        <span class="vocab-word">Axis Powers ★ / Potencias del Eje ★</span>
+        <span class="vocab-def-en">Germany, Italy, and Japan — opponents of the Allied Powers</span>
+        <span class="vocab-def-es">Alemania, Italia y Japón — adversarios de las Potencias Aliadas</span>
+      </div>
+      <div class="vocab-item">
+        <span class="vocab-word">Allied Powers ★ / Potencias Aliadas ★</span>
+        <span class="vocab-def-en">US, UK, Soviet Union, France — opposed the Axis Powers</span>
+        <span class="vocab-def-es">EE.UU., Reino Unido, Unión Soviética, Francia — se opusieron a las Potencias del Eje</span>
+      </div>
+      <div class="vocab-item">
+        <span class="vocab-word">Atomic Bomb ★ / Bomba Atómica ★</span>
+        <span class="vocab-def-en">Weapon using nuclear energy; dropped on Japan in 1945</span>
+        <span class="vocab-def-es">Arma que usa energía nuclear; lanzada sobre Japón en 1945</span>
+      </div>
+      <div class="vocab-item">
+        <span class="vocab-word">Turning Point / Punto de Inflexión</span>
+        <span class="vocab-def-en">A moment in history when the direction of events changes</span>
+        <span class="vocab-def-es">Un momento en la historia cuando la dirección de los eventos cambia</span>
+      </div>
+      <div class="vocab-item">
+        <span class="vocab-word">Civilian / Civil</span>
+        <span class="vocab-def-en">An ordinary person who is not a soldier</span>
+        <span class="vocab-def-es">Una persona común que no es soldado</span>
+      </div>
+      <div class="vocab-item">
+        <span class="vocab-word">Totalitarian / Totalitario</span>
+        <span class="vocab-def-en">A government that controls every part of citizens' lives</span>
+        <span class="vocab-def-es">Un gobierno que controla cada parte de la vida de los ciudadanos</span>
+      </div>
+      <div class="vocab-item">
+        <span class="vocab-word">Nationalism / Nacionalismo</span>
+        <span class="vocab-def-en">Strong pride in one's country, sometimes used to create hostility toward others</span>
+        <span class="vocab-def-es">Orgullo fuerte por el propio país, a veces usado para crear hostilidad hacia otros</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- ════════════════════════════════════
+       SECTION 1 — CAUSES & RISE OF HITLER
+       ════════════════════════════════════ -->
+  <div class="section-divider section-page-break">
+    <span class="icon">📄</span>
+    <h2>Section 1 — Causes of WWII &amp; Rise of Hitler
+      <span>Sección 1 — Causas de la Segunda Guerra Mundial y el Ascenso de Hitler</span>
+    </h2>
+  </div>
+
+  <!-- SOURCE A -->
+  <div class="source-box">
+    <div class="source-header">
+      <div class="source-header-left">
+        <div class="source-label">Source A / Fuente A</div>
+        <div class="source-title">Adolf Hitler, <em>Mein Kampf</em> (My Struggle / Mi Lucha), 1925</div>
+      </div>
+    </div>
+    <div class="source-columns">
+      <div class="source-col en">
+        <div class="source-col-label">🇺🇸 English</div>
+        <div class="source-context">Context: Hitler wrote this book while in prison. It explains his beliefs about race, nationalism, and Germany's future. These ideas became the foundation of Nazi policy. This excerpt has been simplified for readability.</div>
+        <div class="source-body">We must make sure that only people of German blood may live in Germany. No Jewish person can be a member of our nation. The state must put the race — the German people — above everything else. A nation can only become strong if it keeps its blood pure. We must take back the lands that Germany lost. A great nation needs space to grow. We will not stop until Germany is powerful again.</div>
+      </div>
+      <div class="source-col es">
+        <div class="source-col-label">🇲🇽 Español</div>
+        <div class="source-context">Contexto: Hitler escribió este libro mientras estaba en prisión. Explica sus creencias sobre la raza, el nacionalismo y el futuro de Alemania. Estas ideas se convirtieron en la base de la política nazi. Este fragmento ha sido simplificado para facilitar la lectura.</div>
+        <div class="source-body">Debemos asegurarnos de que solo las personas de sangre alemana puedan vivir en Alemania. Ninguna persona judía puede ser miembro de nuestra nación. El estado debe poner la raza — el pueblo alemán — por encima de todo. Una nación solo puede hacerse fuerte si mantiene su sangre pura. Debemos recuperar las tierras que Alemania perdió. Una gran nación necesita espacio para crecer. No nos detendremos hasta que Alemania vuelva a ser poderosa.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="q1" class="question-block">
+    <div class="question-header">
+      <div class="question-lang en">
+        <div class="question-meta">Question 1 · DOK 1 · Standard 1.2.h</div>
+        <div class="question-stem">1. Which statement BEST describes the main idea of Source A?</div>
+      </div>
+      <div class="question-lang es">
+        <div class="question-meta">Pregunta 1 · DOK 1 · Estándar 1.2.h</div>
+        <div class="question-stem">1. ¿Qué enunciado describe MEJOR la idea principal de la Fuente A?</div>
+      </div>
+    </div>
+    <div class="choices-section">
+      <div class="choices">
+        <button class="choice" onclick="answer(this,'q1',false)"><span class="choice-letter">A</span><span class="choice-text-en">Hitler believed all people in Germany deserved equal rights and opportunities.<span class="choice-text-es">Hitler creía que todas las personas en Alemania merecían derechos e igualdad de oportunidades.</span></span></button>
+        <button class="choice" onclick="answer(this,'q1',false)"><span class="choice-letter">B</span><span class="choice-text-en">Hitler argued that Germany should focus on education and peaceful economic growth.<span class="choice-text-es">Hitler argumentó que Alemania debía enfocarse en la educación y el crecimiento económico pacífico.</span></span></button>
+        <button class="choice" onclick="answer(this,'q1',true)"><span class="choice-letter">C</span><span class="choice-text-en">Hitler believed the German race was superior and that Germany needed to expand its power.<span class="choice-text-es">Hitler creía que la raza alemana era superior y que Alemania necesitaba expandir su poder.</span></span></button>
+        <button class="choice" onclick="answer(this,'q1',false)"><span class="choice-letter">D</span><span class="choice-text-en">Hitler wanted Germany to cooperate peacefully with other nations in Europe.<span class="choice-text-es">Hitler quería que Alemania cooperara pacíficamente con otras naciones de Europa.</span></span></button>
+      </div>
+      <div class="feedback" id="q1-feedback"></div>
+    </div>
+  </div>
+
+  <div id="q2" class="question-block">
+    <div class="question-header">
+      <div class="question-lang en">
+        <div class="question-meta">Question 2 · DOK 3 · Standard 1.2.g</div>
+        <div class="question-stem">2. Using Source A and your knowledge of history, which BEST explains how Hitler's ideas in Source A led to the Holocaust?</div>
+      </div>
+      <div class="question-lang es">
+        <div class="question-meta">Pregunta 2 · DOK 3 · Estándar 1.2.g</div>
+        <div class="question-stem">2. Usando la Fuente A y tu conocimiento de la historia, ¿cuál explica MEJOR cómo las ideas de Hitler en la Fuente A llevaron al Holocausto?</div>
+      </div>
+    </div>
+    <div class="choices-section">
+      <div class="choices">
+        <button class="choice" onclick="answer(this,'q2',false)"><span class="choice-letter">A</span><span class="choice-text-en">Hitler's economic ideas helped Germany recover, which made people support him.<span class="choice-text-es">Las ideas económicas de Hitler ayudaron a Alemania a recuperarse, lo que hizo que la gente lo apoyara.</span></span></button>
+        <button class="choice" onclick="answer(this,'q2',true)"><span class="choice-letter">B</span><span class="choice-text-en">Hitler used his belief that Jewish people were inferior to justify laws, violence, and eventually genocide against them.<span class="choice-text-es">Hitler usó su creencia de que los judíos eran inferiores para justificar leyes, violencia y, finalmente, el genocidio contra ellos.</span></span></button>
+        <button class="choice" onclick="answer(this,'q2',false)"><span class="choice-letter">C</span><span class="choice-text-en">Hitler's military ideas were accepted by all European nations, making war impossible to stop.<span class="choice-text-es">Las ideas militares de Hitler fueron aceptadas por todas las naciones europeas, haciendo imposible detener la guerra.</span></span></button>
+        <button class="choice" onclick="answer(this,'q2',false)"><span class="choice-letter">D</span><span class="choice-text-en">Hitler blamed the United States for Germany's problems, causing conflict between the two countries.<span class="choice-text-es">Hitler culpó a los Estados Unidos de los problemas de Alemania, causando conflicto entre los dos países.</span></span></button>
+      </div>
+      <div class="feedback" id="q2-feedback"></div>
+    </div>
+  </div>
+
+  <!-- SOURCE C -->
+  <div class="source-box">
+    <div class="source-header">
+      <div class="source-header-left">
+        <div class="source-label">Source C / Fuente C</div>
+        <div class="source-title">Neville Chamberlain, Speech after the Munich Agreement, 1938 / Discurso después del Acuerdo de Múnich, 1938</div>
+      </div>
+    </div>
+    <div class="source-columns">
+      <div class="source-col en">
+        <div class="source-col-label">🇺🇸 English</div>
+        <div class="source-context">Context: In 1938, France and Britain allowed Hitler to take part of Czechoslovakia in exchange for a promise of peace. This policy was called <strong>appeasement</strong>. Just months later, Hitler broke this agreement and continued expanding.</div>
+        <div class="source-body">I have returned from Germany bringing peace with honor. I believe it is peace for our time. We, the German Führer and the British Prime Minister, have had a further meeting today and are agreed in recognizing that the question of Anglo-German relations is of the first importance for the two countries and for Europe. We regard the agreement signed last night as symbolic of the desire of our two peoples never to go to war with one another again.</div>
+      </div>
+      <div class="source-col es">
+        <div class="source-col-label">🇲🇽 Español</div>
+        <div class="source-context">Contexto: En 1938, Francia y Gran Bretaña permitieron que Hitler tomara parte de Checoslovaquia a cambio de una promesa de paz. Esta política se llamó <strong>apaciguamiento</strong>. Solo meses después, Hitler rompió este acuerdo y continuó expandiéndose.</div>
+        <div class="source-body">He regresado de Alemania trayendo paz con honor. Creo que es la paz de nuestro tiempo. Nosotros, el Führer alemán y el Primer Ministro británico, hemos tenido una reunión adicional hoy y estamos de acuerdo en reconocer que las relaciones anglo-alemanas son de la mayor importancia para los dos países y para Europa. Consideramos el acuerdo firmado anoche como símbolo del deseo de nuestros dos pueblos de no volver a hacerse la guerra jamás.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="q6" class="question-block">
+    <div class="question-header">
+      <div class="question-lang en">
+        <div class="question-meta">Question 6 · DOK 3 · Standard 1.2.a</div>
+        <div class="question-stem">6. According to Source C and your knowledge of history, which conclusion can BEST be drawn about appeasement as a strategy?</div>
+      </div>
+      <div class="question-lang es">
+        <div class="question-meta">Pregunta 6 · DOK 3 · Estándar 1.2.a</div>
+        <div class="question-stem">6. Según la Fuente C y tu conocimiento de la historia, ¿qué conclusión se puede sacar MEJOR sobre el apaciguamiento como estrategia?</div>
+      </div>
+    </div>
+    <div class="choices-section">
+      <div class="choices">
+        <button class="choice" onclick="answer(this,'q6',false)"><span class="choice-letter">A</span><span class="choice-text-en">Appeasement successfully prevented Germany from starting World War II.<span class="choice-text-es">El apaciguamiento logró evitar que Alemania iniciara la Segunda Guerra Mundial.</span></span></button>
+        <button class="choice" onclick="answer(this,'q6',false)"><span class="choice-letter">B</span><span class="choice-text-en">Appeasement showed that Chamberlain and Hitler were close political allies.<span class="choice-text-es">El apaciguamiento demostró que Chamberlain y Hitler eran aliados políticos cercanos.</span></span></button>
+        <button class="choice" onclick="answer(this,'q6',true)"><span class="choice-letter">C</span><span class="choice-text-en">Appeasement failed to stop Hitler's aggression and may have encouraged further expansion.<span class="choice-text-es">El apaciguamiento no logró detener la agresión de Hitler y pudo haber alentado una mayor expansión.</span></span></button>
+        <button class="choice" onclick="answer(this,'q6',false)"><span class="choice-letter">D</span><span class="choice-text-en">Appeasement led to immediate military action by France and Britain against Germany.<span class="choice-text-es">El apaciguamiento llevó a una acción militar inmediata de Francia y Gran Bretaña contra Alemania.</span></span></button>
+      </div>
+      <div class="feedback" id="q6-feedback"></div>
+    </div>
+  </div>
+
+  <div id="q7" class="question-block">
+    <div class="question-header">
+      <div class="question-lang en">
+        <div class="question-meta">Question 7 · DOK 2 · Standard 1.2.a</div>
+        <div class="question-stem">7. Which of the following was NOT a major cause of World War II?</div>
+      </div>
+      <div class="question-lang es">
+        <div class="question-meta">Pregunta 7 · DOK 2 · Estándar 1.2.a</div>
+        <div class="question-stem">7. ¿Cuál de los siguientes NO fue una causa principal de la Segunda Guerra Mundial?</div>
+      </div>
+    </div>
+    <div class="choices-section">
+      <div class="choices">
+        <button class="choice" onclick="answer(this,'q7',false)"><span class="choice-letter">A</span><span class="choice-text-en">The rise of fascist leaders like Hitler and Mussolini who used nationalism to gain power.<span class="choice-text-es">El ascenso de líderes fascistas como Hitler y Mussolini, quienes usaron el nacionalismo para ganar poder.</span></span></button>
+        <button class="choice" onclick="answer(this,'q7',false)"><span class="choice-letter">B</span><span class="choice-text-en">The failure of appeasement to stop Hitler's military expansion across Europe.<span class="choice-text-es">El fracaso del apaciguamiento para detener la expansión militar de Hitler en Europa.</span></span></button>
+        <button class="choice" onclick="answer(this,'q7',true)"><span class="choice-letter">C</span><span class="choice-text-en">The invention of the airplane, which made military conflict impossible to contain.<span class="choice-text-es">La invención del avión, que hizo imposible contener el conflicto militar.</span></span></button>
+        <button class="choice" onclick="answer(this,'q7',false)"><span class="choice-letter">D</span><span class="choice-text-en">The global economic depression of the 1930s, which created widespread poverty and political instability.<span class="choice-text-es">La depresión económica mundial de los años 30, que creó pobreza generalizada e inestabilidad política.</span></span></button>
+      </div>
+      <div class="feedback" id="q7-feedback"></div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- ══════════════════════════
+       SECTION 2 — HOLOCAUST
+       ══════════════════════════ -->
+  <div class="section-divider section-page-break">
+    <span class="icon">📄</span>
+    <h2>Section 2 — The Holocaust &amp; Genocide
+      <span>Sección 2 — El Holocausto y el Genocidio</span>
+    </h2>
+  </div>
+
+  <!-- SOURCE B -->
+  <div class="source-box">
+    <div class="source-header">
+      <div class="source-header-left">
+        <div class="source-label">Source B / Fuente B</div>
+        <div class="source-title">Elie Wiesel, <em>Night</em> / <em>Noche</em>, 1960</div>
+      </div>
+    </div>
+    <div class="source-columns">
+      <div class="source-col en">
+        <div class="source-col-label">🇺🇸 English</div>
+        <div class="source-context">Context: Elie Wiesel was a Jewish teenager from Romania who survived Nazi concentration camps during the Holocaust. This passage is the opening of his memoir, <em>Night</em>. It has been lightly simplified for readability.</div>
+        <div class="source-body">Never shall I forget that night, the first night in the concentration camp, which turned my life into one long night, seven times sealed. Never shall I forget the smoke. Never shall I forget the small faces of the children whose bodies I saw turned into smoke under a silent blue sky. Never shall I forget those flames that consumed my faith forever. Never shall I forget those moments that murdered my God and my soul and turned my dreams to ashes. Never.</div>
+      </div>
+      <div class="source-col es">
+        <div class="source-col-label">🇲🇽 Español</div>
+        <div class="source-context">Contexto: Elie Wiesel era un adolescente judío de Rumania que sobrevivió los campos de concentración nazis durante el Holocausto. Este pasaje es la apertura de sus memorias, <em>La Noche</em>. Ha sido ligeramente simplificado para facilitar la lectura.</div>
+        <div class="source-body">Jamás olvidaré esa noche, la primera noche en el campo de concentración, que convirtió mi vida en una larga noche, siete veces sellada. Jamás olvidaré el humo. Jamás olvidaré las pequeñas caras de los niños cuyos cuerpos vi convertirse en humo bajo un cielo azul y silencioso. Jamás olvidaré esas llamas que consumieron mi fe para siempre. Jamás olvidaré esos momentos que asesinaron a mi Dios y a mi alma y convirtieron mis sueños en cenizas. Jamás.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="q3" class="question-block">
+    <div class="question-header">
+      <div class="question-lang en">
+        <div class="question-meta">Question 3 · DOK 2 · Standard 1.2.b</div>
+        <div class="question-stem">3. What does Source B tell us about the experience of Holocaust victims?</div>
+      </div>
+      <div class="question-lang es">
+        <div class="question-meta">Pregunta 3 · DOK 2 · Estándar 1.2.b</div>
+        <div class="question-stem">3. ¿Qué nos dice la Fuente B sobre la experiencia de las víctimas del Holocausto?</div>
+      </div>
+    </div>
+    <div class="choices-section">
+      <div class="choices">
+        <button class="choice" onclick="answer(this,'q3',false)"><span class="choice-letter">A</span><span class="choice-text-en">Victims were treated with dignity and given basic needs inside the camps.<span class="choice-text-es">Las víctimas fueron tratadas con dignidad y se les dieron necesidades básicas dentro de los campos.</span></span></button>
+        <button class="choice" onclick="answer(this,'q3',false)"><span class="choice-letter">B</span><span class="choice-text-en">The Holocaust had little lasting impact on the survivors who lived through it.<span class="choice-text-es">El Holocausto tuvo poco impacto duradero en los sobrevivientes que lo vivieron.</span></span></button>
+        <button class="choice" onclick="answer(this,'q3',true)"><span class="choice-letter">C</span><span class="choice-text-en">Victims of the Holocaust suffered extreme physical and emotional trauma that they could never forget.<span class="choice-text-es">Las víctimas del Holocausto sufrieron un trauma físico y emocional extremo que nunca pudieron olvidar.</span></span></button>
+        <button class="choice" onclick="answer(this,'q3',false)"><span class="choice-letter">D</span><span class="choice-text-en">Most survivors were able to recover quickly and rebuild their lives after the war.<span class="choice-text-es">La mayoría de los sobrevivientes pudieron recuperarse rápidamente y reconstruir sus vidas después de la guerra.</span></span></button>
+      </div>
+      <div class="feedback" id="q3-feedback"></div>
+    </div>
+  </div>
+
+  <div id="q4" class="question-block">
+    <div class="question-header">
+      <div class="question-lang en">
+        <div class="question-meta">Question 4 · DOK 2 · Standard 1.2.a</div>
+        <div class="question-stem">4. Which of the following BEST describes a change in history that the Holocaust represents?</div>
+      </div>
+      <div class="question-lang es">
+        <div class="question-meta">Pregunta 4 · DOK 2 · Estándar 1.2.a</div>
+        <div class="question-stem">4. ¿Cuál de los siguientes describe MEJOR un cambio en la historia que representa el Holocausto?</div>
+      </div>
+    </div>
+    <div class="choices-section">
+      <div class="choices">
+        <button class="choice" onclick="answer(this,'q4',false)"><span class="choice-letter">A</span><span class="choice-text-en">Nations began to cooperate peacefully to share land and resources in Europe.<span class="choice-text-es">Las naciones comenzaron a cooperar pacíficamente para compartir tierras y recursos en Europa.</span></span></button>
+        <button class="choice" onclick="answer(this,'q4',true)"><span class="choice-letter">B</span><span class="choice-text-en">The deliberate targeting and genocide of civilians by a government became one of history's greatest crimes.<span class="choice-text-es">El ataque deliberado y el genocidio de civiles por parte de un gobierno se convirtió en uno de los mayores crímenes de la historia.</span></span></button>
+        <button class="choice" onclick="answer(this,'q4',false)"><span class="choice-letter">C</span><span class="choice-text-en">Religious groups were given greater political power across all of Europe.<span class="choice-text-es">Los grupos religiosos recibieron mayor poder político en toda Europa.</span></span></button>
+        <button class="choice" onclick="answer(this,'q4',false)"><span class="choice-letter">D</span><span class="choice-text-en">Germany became a democratic nation that respected the rights of all citizens.<span class="choice-text-es">Alemania se convirtió en una nación democrática que respetaba los derechos de todos los ciudadanos.</span></span></button>
+      </div>
+      <div class="feedback" id="q4-feedback"></div>
+    </div>
+  </div>
+
+  <div id="q5" class="question-block">
+    <div class="question-header">
+      <div class="question-lang en">
+        <div class="question-meta">Question 5 · DOK 2 · Standard 1.2.a</div>
+        <div class="question-stem">5. Using Sources A and B, which BEST shows the connection between Hitler's ideas and the Holocaust?</div>
+      </div>
+      <div class="question-lang es">
+        <div class="question-meta">Pregunta 5 · DOK 2 · Estándar 1.2.a</div>
+        <div class="question-stem">5. Usando las Fuentes A y B, ¿cuál muestra MEJOR la conexión entre las ideas de Hitler y el Holocausto?</div>
+      </div>
+    </div>
+    <div class="choices-section">
+      <div class="choices">
+        <button class="choice" onclick="answer(this,'q5',false)"><span class="choice-letter">A</span><span class="choice-text-en">Hitler's economic policies caused Germany to become wealthy, which funded the Holocaust.<span class="choice-text-es">Las políticas económicas de Hitler hicieron que Alemania se enriqueciera, lo que financió el Holocausto.</span></span></button>
+        <button class="choice" onclick="answer(this,'q5',true)"><span class="choice-letter">B</span><span class="choice-text-en">Hitler's beliefs about racial superiority, described in Source A, led to the persecution and murder of Jewish people shown in Source B.<span class="choice-text-es">Las creencias de Hitler sobre la superioridad racial, descritas en la Fuente A, llevaron a la persecución y asesinato del pueblo judío mostrado en la Fuente B.</span></span></button>
+        <button class="choice" onclick="answer(this,'q5',false)"><span class="choice-letter">C</span><span class="choice-text-en">Elie Wiesel and Hitler both lived in the same German town, which is why Wiesel's family was targeted.<span class="choice-text-es">Elie Wiesel y Hitler vivían en el mismo pueblo alemán, por eso la familia de Wiesel fue perseguida.</span></span></button>
+        <button class="choice" onclick="answer(this,'q5',false)"><span class="choice-letter">D</span><span class="choice-text-en">Hitler wrote <em>Mein Kampf</em> after the Holocaust began, to explain what had happened.<span class="choice-text-es">Hitler escribió <em>Mein Kampf</em> después de que comenzó el Holocausto, para explicar lo que había pasado.</span></span></button>
+      </div>
+      <div class="feedback" id="q5-feedback"></div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- ══════════════════════════════════
+       SECTION 3 — PEARL HARBOR
+       ══════════════════════════════════ -->
+  <div class="section-divider section-page-break">
+    <span class="icon">📄</span>
+    <h2>Section 3 — Major Battles &amp; Turning Points
+      <span>Sección 3 — Batallas Importantes y Puntos de Inflexión</span>
+    </h2>
+  </div>
+
+  <!-- SOURCE D -->
+  <div class="source-box">
+    <div class="source-header">
+      <div class="source-header-left">
+        <div class="source-label">Source D / Fuente D</div>
+        <div class="source-title">President Franklin D. Roosevelt, Day of Infamy Speech, December 8, 1941 / Discurso del Día de la Infamia, 8 de diciembre de 1941</div>
+      </div>
+    </div>
+    <div class="source-columns">
+      <div class="source-col en">
+        <div class="source-col-label">🇺🇸 English</div>
+        <div class="source-context">Context: On December 7, 1941, Japan launched a surprise attack on the US naval base at Pearl Harbor, Hawaii. The next day, President Roosevelt asked Congress to declare war on Japan, bringing the United States into World War II.</div>
+        <div class="source-body">Yesterday, December 7, 1941 — a date which will live in infamy — the United States of America was suddenly and deliberately attacked by the naval and air forces of the Empire of Japan. The attack on the Hawaiian Islands has caused severe damage to American naval and military forces. Many American lives have been lost. With confidence in our armed forces, and the support of our people, we will gain the inevitable triumph. I ask that the Congress declare that since the unprovoked attack by Japan on Sunday, December 7th, 1941, a state of war has existed between the United States and the Japanese Empire.</div>
+      </div>
+      <div class="source-col es">
+        <div class="source-col-label">🇲🇽 Español</div>
+        <div class="source-context">Contexto: El 7 de diciembre de 1941, Japón lanzó un ataque sorpresa contra la base naval de EE.UU. en Pearl Harbor, Hawái. Al día siguiente, el presidente Roosevelt pidió al Congreso que declarara la guerra a Japón, llevando a los Estados Unidos a la Segunda Guerra Mundial.</div>
+        <div class="source-body">Ayer, 7 de diciembre de 1941 — una fecha que vivirá en la infamia — los Estados Unidos de América fueron atacados súbita y deliberadamente por las fuerzas navales y aéreas del Imperio de Japón. El ataque a las Islas Hawaianas causó graves daños a las fuerzas navales y militares americanas. Muchas vidas americanas se han perdido. Con confianza en nuestras fuerzas armadas y el apoyo de nuestro pueblo, lograremos el triunfo inevitable. Pido al Congreso que declare que desde el ataque no provocado de Japón el domingo 7 de diciembre de 1941, existe un estado de guerra entre los Estados Unidos y el Imperio Japonés.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="q8" class="question-block">
+    <div class="question-header">
+      <div class="question-lang en">
+        <div class="question-meta">Question 8 · DOK 3 · Standard 1.2.h</div>
+        <div class="question-stem">8. Based on Source D and your knowledge of history, which statement BEST explains why Pearl Harbor was a turning point in World War II?</div>
+      </div>
+      <div class="question-lang es">
+        <div class="question-meta">Pregunta 8 · DOK 3 · Estándar 1.2.h</div>
+        <div class="question-stem">8. Basándote en la Fuente D y tu conocimiento de la historia, ¿qué enunciado explica MEJOR por qué Pearl Harbor fue un punto de inflexión en la Segunda Guerra Mundial?</div>
+      </div>
+    </div>
+    <div class="choices-section">
+      <div class="choices">
+        <button class="choice" onclick="answer(this,'q8',false)"><span class="choice-letter">A</span><span class="choice-text-en">The attack convinced Japan to end the war immediately and negotiate peace with the United States.<span class="choice-text-es">El ataque convenció a Japón de terminar la guerra de inmediato y negociar la paz con los Estados Unidos.</span></span></button>
+        <button class="choice" onclick="answer(this,'q8',true)"><span class="choice-letter">B</span><span class="choice-text-en">The attack brought the United States into the war, adding a powerful new Allied nation to the fight against the Axis Powers.<span class="choice-text-es">El ataque llevó a los Estados Unidos a la guerra, añadiendo una poderosa nueva nación aliada a la lucha contra las Potencias del Eje.</span></span></button>
+        <button class="choice" onclick="answer(this,'q8',false)"><span class="choice-letter">C</span><span class="choice-text-en">The attack showed that Germany and Japan had formed a successful military alliance against the Allies.<span class="choice-text-es">El ataque mostró que Alemania y Japón habían formado una alianza militar exitosa contra los Aliados.</span></span></button>
+        <button class="choice" onclick="answer(this,'q8',false)"><span class="choice-letter">D</span><span class="choice-text-en">The attack had little military impact but increased American pride.<span class="choice-text-es">El ataque tuvo poco impacto militar pero aumentó el orgullo americano.</span></span></button>
+      </div>
+      <div class="feedback" id="q8-feedback"></div>
+    </div>
+  </div>
+
+  <div id="q9" class="question-block">
+    <div class="question-header">
+      <div class="question-lang en">
+        <div class="question-meta">Question 9 · DOK 1 · Standard 1.2.h</div>
+        <div class="question-stem">9. Which statement BEST describes the main idea of Source D?</div>
+      </div>
+      <div class="question-lang es">
+        <div class="question-meta">Pregunta 9 · DOK 1 · Estándar 1.2.h</div>
+        <div class="question-stem">9. ¿Qué enunciado describe MEJOR la idea principal de la Fuente D?</div>
+      </div>
+    </div>
+    <div class="choices-section">
+      <div class="choices">
+        <button class="choice" onclick="answer(this,'q9',false)"><span class="choice-letter">A</span><span class="choice-text-en">Roosevelt was asking Congress for money to help rebuild Pearl Harbor after the attack.<span class="choice-text-es">Roosevelt le pedía al Congreso dinero para ayudar a reconstruir Pearl Harbor después del ataque.</span></span></button>
+        <button class="choice" onclick="answer(this,'q9',true)"><span class="choice-letter">B</span><span class="choice-text-en">Roosevelt was calling on Congress to formally declare war on Japan after the attack on Pearl Harbor.<span class="choice-text-es">Roosevelt llamaba al Congreso a declarar formalmente la guerra a Japón después del ataque a Pearl Harbor.</span></span></button>
+        <button class="choice" onclick="answer(this,'q9',false)"><span class="choice-letter">C</span><span class="choice-text-en">Roosevelt was asking Japan to apologize for the attack on Pearl Harbor.<span class="choice-text-es">Roosevelt le pedía a Japón que se disculpara por el ataque a Pearl Harbor.</span></span></button>
+        <button class="choice" onclick="answer(this,'q9',false)"><span class="choice-letter">D</span><span class="choice-text-en">Roosevelt wanted the military to avoid conflict with Japan despite the attack.<span class="choice-text-es">Roosevelt quería que el ejército evitara el conflicto con Japón a pesar del ataque.</span></span></button>
+      </div>
+      <div class="feedback" id="q9-feedback"></div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- ══════════════════════════
+       SECTION 4 — ATOMIC BOMB
+       ══════════════════════════ -->
+  <div class="section-divider section-page-break">
+    <span class="icon">📄</span>
+    <h2>Section 4 — The Atomic Bomb
+      <span>Sección 4 — La Bomba Atómica</span>
+    </h2>
+  </div>
+
+  <!-- SOURCE E -->
+  <div class="source-box">
+    <div class="source-header">
+      <div class="source-header-left">
+        <div class="source-label">Source E / Fuente E</div>
+        <div class="source-title">President Harry Truman, Radio Address, August 6, 1945 / Discurso de Radio, 6 de agosto de 1945</div>
+      </div>
+    </div>
+    <div class="source-columns">
+      <div class="source-col en">
+        <div class="source-col-label">🇺🇸 English</div>
+        <div class="source-context">Context: On August 6, 1945, the US dropped an atomic bomb on Hiroshima, Japan. A second bomb was dropped on Nagasaki on August 9. Japan surrendered on August 15, 1945, ending World War II.</div>
+        <div class="source-body">Sixteen hours ago an American airplane dropped one bomb on Hiroshima, Japan. That bomb had more power than 20,000 tons of TNT. The Japanese began the war at Pearl Harbor. They have been repaid many-fold. We are now prepared to obliterate — rapidly and completely — every productive enterprise the Japanese have above ground in any city. If they do not now accept our terms, they may expect a rain of ruin from the air, the like of which has never been seen on this earth.</div>
+      </div>
+      <div class="source-col es">
+        <div class="source-col-label">🇲🇽 Español</div>
+        <div class="source-context">Contexto: El 6 de agosto de 1945, EE.UU. lanzó una bomba atómica sobre Hiroshima, Japón. Una segunda bomba fue lanzada sobre Nagasaki el 9 de agosto. Japón se rindió el 15 de agosto de 1945, terminando la Segunda Guerra Mundial.</div>
+        <div class="source-body">Hace dieciséis horas, un avión americano lanzó una bomba sobre Hiroshima, Japón. Esa bomba tenía más poder que 20,000 toneladas de TNT. Los japoneses comenzaron la guerra en Pearl Harbor. Han sido pagados con creces. Ahora estamos preparados para destruir — rápida y completamente — toda empresa productiva que los japoneses tengan en cualquier ciudad. Si no aceptan nuestras condiciones ahora, pueden esperar una lluvia de ruina desde el aire, del tipo que nunca se ha visto en esta tierra.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOURCE F -->
+  <div class="source-box">
+    <div class="source-header">
+      <div class="source-header-left">
+        <div class="source-label">Source F / Fuente F</div>
+        <div class="source-title">Yoko Ota, <em>City of Corpses</em> / <em>Ciudad de Cadáveres</em>, 1948</div>
+      </div>
+    </div>
+    <div class="source-columns">
+      <div class="source-col en">
+        <div class="source-col-label">🇺🇸 English</div>
+        <div class="source-context">Context: Yoko Ota was a Japanese writer who survived the bombing of Hiroshima. She wrote about what she witnessed firsthand. This excerpt has been simplified for readability.</div>
+        <div class="source-body">In a single moment, the city was destroyed. People ran with their clothes on fire. Children called for their mothers who would never come. Buildings were crushed. The river was full of bodies. The bomb did not choose between soldiers and civilians — it killed everyone. Those who survived were not really alive. They carried their suffering for the rest of their lives.</div>
+      </div>
+      <div class="source-col es">
+        <div class="source-col-label">🇲🇽 Español</div>
+        <div class="source-context">Contexto: Yoko Ota era una escritora japonesa que sobrevivió el bombardeo de Hiroshima. Escribió sobre lo que presenció de primera mano. Este fragmento ha sido simplificado para facilitar la lectura.</div>
+        <div class="source-body">En un solo momento, la ciudad fue destruida. La gente corría con la ropa en llamas. Los niños llamaban a sus madres que nunca vendrían. Los edificios fueron aplastados. El río estaba lleno de cuerpos. La bomba no eligió entre soldados y civiles — mató a todos. Los que sobrevivieron no estaban realmente vivos. Cargaron su sufrimiento el resto de sus vidas.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="q10" class="question-block">
+    <div class="question-header">
+      <div class="question-lang en">
+        <div class="question-meta">Question 10 · DOK 3 · Standard 1.2.b</div>
+        <div class="question-stem">10. Using Sources E and F, which BEST describes two contrasting perspectives on the atomic bombing?</div>
+      </div>
+      <div class="question-lang es">
+        <div class="question-meta">Pregunta 10 · DOK 3 · Estándar 1.2.b</div>
+        <div class="question-stem">10. Usando las Fuentes E y F, ¿cuál describe MEJOR dos perspectivas opuestas sobre el bombardeo atómico?</div>
+      </div>
+    </div>
+    <div class="choices-section">
+      <div class="choices">
+        <button class="choice" onclick="answer(this,'q10',false)"><span class="choice-letter">A</span><span class="choice-text-en">Both Truman and Ota agreed that the atomic bomb was a necessary and humane way to end the war.<span class="choice-text-es">Tanto Truman como Ota estuvieron de acuerdo en que la bomba atómica fue una forma necesaria y humanitaria de terminar la guerra.</span></span></button>
+        <button class="choice" onclick="answer(this,'q10',true)"><span class="choice-letter">B</span><span class="choice-text-en">Truman viewed the bomb as military justice for Pearl Harbor, while Ota documented its devastating human cost for civilians.<span class="choice-text-es">Truman vio la bomba como justicia militar por Pearl Harbor, mientras que Ota documentó su devastador costo humano para los civiles.</span></span></button>
+        <button class="choice" onclick="answer(this,'q10',false)"><span class="choice-letter">C</span><span class="choice-text-en">Truman and Ota both called for an immediate end to the war before the bomb was dropped.<span class="choice-text-es">Tanto Truman como Ota pidieron el fin inmediato de la guerra antes de que se lanzara la bomba.</span></span></button>
+        <button class="choice" onclick="answer(this,'q10',false)"><span class="choice-letter">D</span><span class="choice-text-en">Ota supported the bombing because she wanted Japan to surrender quickly.<span class="choice-text-es">Ota apoyó el bombardeo porque quería que Japón se rindiera rápidamente.</span></span></button>
+      </div>
+      <div class="feedback" id="q10-feedback"></div>
+    </div>
+  </div>
+
+  <div id="q11" class="question-block">
+    <div class="question-header">
+      <div class="question-lang en">
+        <div class="question-meta">Question 11 · DOK 2 · Standard 1.2.b</div>
+        <div class="question-stem">11. According to Source F, what was the effect of the atomic bomb on the civilian population of Hiroshima?</div>
+      </div>
+      <div class="question-lang es">
+        <div class="question-meta">Pregunta 11 · DOK 2 · Estándar 1.2.b</div>
+        <div class="question-stem">11. Según la Fuente F, ¿cuál fue el efecto de la bomba atómica en la población civil de Hiroshima?</div>
+      </div>
+    </div>
+    <div class="choices-section">
+      <div class="choices">
+        <button class="choice" onclick="answer(this,'q11',false)"><span class="choice-letter">A</span><span class="choice-text-en">Civilians were evacuated safely before the bomb was dropped.<span class="choice-text-es">Los civiles fueron evacuados de forma segura antes de que se lanzara la bomba.</span></span></button>
+        <button class="choice" onclick="answer(this,'q11',false)"><span class="choice-letter">B</span><span class="choice-text-en">The bomb was used only against military targets and did not harm ordinary citizens.<span class="choice-text-es">La bomba fue usada solo contra objetivos militares y no dañó a los ciudadanos comunes.</span></span></button>
+        <button class="choice" onclick="answer(this,'q11',true)"><span class="choice-letter">C</span><span class="choice-text-en">Civilians suffered devastating destruction; many were killed or permanently harmed by the bombing.<span class="choice-text-es">Los civiles sufrieron una destrucción devastadora; muchos fueron asesinados o dañados permanentemente por el bombardeo.</span></span></button>
+        <button class="choice" onclick="answer(this,'q11',false)"><span class="choice-letter">D</span><span class="choice-text-en">The bomb had limited effects because Hiroshima was a small city with few people.<span class="choice-text-es">La bomba tuvo efectos limitados porque Hiroshima era una ciudad pequeña con poca gente.</span></span></button>
+      </div>
+      <div class="feedback" id="q11-feedback"></div>
+    </div>
+  </div>
+
+  <div id="q12" class="question-block">
+    <div class="question-header">
+      <div class="question-lang en">
+        <div class="question-meta">Question 12 · DOK 2 · Standard 1.2.g</div>
+        <div class="question-stem">12. Which BEST reflects the contrasting views on the use of the atomic bomb shown in Sources E and F?</div>
+      </div>
+      <div class="question-lang es">
+        <div class="question-meta">Pregunta 12 · DOK 2 · Estándar 1.2.g</div>
+        <div class="question-stem">12. ¿Cuál refleja MEJOR las opiniones opuestas sobre el uso de la bomba atómica mostradas en las Fuentes E y F?</div>
+      </div>
+    </div>
+    <div class="choices-section">
+      <div class="choices">
+        <button class="choice" onclick="answer(this,'q12',false)"><span class="choice-letter">A</span><span class="choice-text-en">Both sources agree that the atomic bomb was the only way to end the war.<span class="choice-text-es">Ambas fuentes coinciden en que la bomba atómica fue la única manera de terminar la guerra.</span></span></button>
+        <button class="choice" onclick="answer(this,'q12',false)"><span class="choice-letter">B</span><span class="choice-text-en">The United States and Japan had the same view of the bombing's impact.<span class="choice-text-es">Los Estados Unidos y Japón tenían la misma opinión sobre el impacto del bombardeo.</span></span></button>
+        <button class="choice" onclick="answer(this,'q12',true)"><span class="choice-letter">C</span><span class="choice-text-en">Views on the atomic bomb were divided: US officials saw it as military necessity, while survivors saw it as indiscriminate destruction of human life.<span class="choice-text-es">Las opiniones sobre la bomba atómica estaban divididas: los funcionarios de EE.UU. la vieron como una necesidad militar, mientras que los sobrevivientes la vieron como destrucción indiscriminada de vidas humanas.</span></span></button>
+        <button class="choice" onclick="answer(this,'q12',false)"><span class="choice-letter">D</span><span class="choice-text-en">Both sources show that the bombing was supported by Japanese citizens.<span class="choice-text-es">Ambas fuentes muestran que el bombardeo fue apoyado por los ciudadanos japoneses.</span></span></button>
+      </div>
+      <div class="feedback" id="q12-feedback"></div>
+    </div>
+  </div>
+
+  <div id="q13" class="question-block">
+    <div class="question-header">
+      <div class="question-lang en">
+        <div class="question-meta">Question 13 · DOK 1 · Standard 1.2.b</div>
+        <div class="question-stem">13. According to Source E, what was President Truman's PRIMARY reason for using the atomic bomb?</div>
+      </div>
+      <div class="question-lang es">
+        <div class="question-meta">Pregunta 13 · DOK 1 · Estándar 1.2.b</div>
+        <div class="question-stem">13. Según la Fuente E, ¿cuál fue la razón PRINCIPAL del presidente Truman para usar la bomba atómica?</div>
+      </div>
+    </div>
+    <div class="choices-section">
+      <div class="choices">
+        <button class="choice" onclick="answer(this,'q13',false)"><span class="choice-letter">A</span><span class="choice-text-en">To help Japan rebuild its military after the war.<span class="choice-text-es">Para ayudar a Japón a reconstruir su ejército después de la guerra.</span></span></button>
+        <button class="choice" onclick="answer(this,'q13',true)"><span class="choice-letter">B</span><span class="choice-text-en">To end the war quickly by forcing Japan to surrender after the attack on Pearl Harbor.<span class="choice-text-es">Para terminar la guerra rápidamente obligando a Japón a rendirse después del ataque a Pearl Harbor.</span></span></button>
+        <button class="choice" onclick="answer(this,'q13',false)"><span class="choice-letter">C</span><span class="choice-text-en">To test a new weapon without causing damage to populated areas.<span class="choice-text-es">Para probar una nueva arma sin causar daños en áreas pobladas.</span></span></button>
+        <button class="choice" onclick="answer(this,'q13',false)"><span class="choice-letter">D</span><span class="choice-text-en">To protest the actions of the Allied Powers in Europe.<span class="choice-text-es">Para protestar contra las acciones de las Potencias Aliadas en Europa.</span></span></button>
+      </div>
+      <div class="feedback" id="q13-feedback"></div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- ═══════════════════════════════════════
+       SECTION 5 — PROPAGANDA & HOME FRONT
+       ═══════════════════════════════════════ -->
+  <div class="section-divider section-page-break">
+    <span class="icon">📄</span>
+    <h2>Section 5 — Propaganda &amp; the Home Front
+      <span>Sección 5 — La Propaganda y el Frente Interno</span>
+    </h2>
+  </div>
+
+  <!-- SOURCE G -->
+  <div class="source-box">
+    <div class="source-header">
+      <div class="source-header-left">
+        <div class="source-label">Source G / Fuente G</div>
+        <div class="source-title">US Office of War Information, Public Poster Campaign Description, 1942 / Descripción de Campaña de Carteles, 1942</div>
+      </div>
+    </div>
+    <div class="source-columns">
+      <div class="source-col en">
+        <div class="source-col-label">🇺🇸 English</div>
+        <div class="source-context">Context: After the US entered WWII, the government created the Office of War Information (OWI) to manage public messaging. The OWI produced thousands of posters, radio broadcasts, and films to encourage Americans to support the war effort at home.</div>
+        <div class="source-body">The American people must understand that this is a total war — not just a war fought by soldiers overseas, but a war that requires sacrifice from every man, woman, and child at home. Citizens are asked to buy war bonds to fund the military. Factories must switch from making consumer goods to making weapons and supplies. Women are needed in the workforce. Food and gasoline must be rationed so that soldiers have enough. Every American has a role to play. Winning this war depends on unity at home just as much as victory on the battlefield.</div>
+      </div>
+      <div class="source-col es">
+        <div class="source-col-label">🇲🇽 Español</div>
+        <div class="source-context">Contexto: Después de que EE.UU. entró en la Segunda Guerra Mundial, el gobierno creó la Oficina de Información de Guerra (OWI) para manejar los mensajes públicos. La OWI produjo miles de carteles, transmisiones de radio y películas para animar a los americanos a apoyar el esfuerzo bélico en casa.</div>
+        <div class="source-body">El pueblo americano debe entender que esta es una guerra total — no solo una guerra peleada por soldados en el extranjero, sino una guerra que requiere sacrificio de cada hombre, mujer y niño en casa. Se pide a los ciudadanos que compren bonos de guerra para financiar al ejército. Las fábricas deben cambiar de fabricar bienes de consumo a fabricar armas y suministros. Se necesitan mujeres en la fuerza laboral. La comida y la gasolina deben ser racionadas para que los soldados tengan suficiente. Cada americano tiene un papel que jugar. Ganar esta guerra depende de la unidad en casa tanto como de la victoria en el campo de batalla.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOURCE H -->
+  <div class="source-box">
+    <div class="source-header">
+      <div class="source-header-left">
+        <div class="source-label">Source H / Fuente H</div>
+        <div class="source-title">Joseph Goebbels, Nazi Ministry of Propaganda, Speech Excerpt, 1943 / Fragmento de Discurso del Ministerio de Propaganda Nazi, 1943</div>
+      </div>
+    </div>
+    <div class="source-columns">
+      <div class="source-col en">
+        <div class="source-col-label">🇺🇸 English</div>
+        <div class="source-context">Context: Joseph Goebbels was the head of Nazi Germany's Ministry of Propaganda. He controlled all media — newspapers, radio, film, and posters — to shape what German citizens believed about the war, the government, and their enemies.</div>
+        <div class="source-body">We did not force the enemy to declare war on us — they chose it. Now the German people must stand together as one. There is no room for doubt or weakness. Every German worker in the factory, every farmer in the field, every mother raising her children — all of them are soldiers in this war. The German press, radio, and film exist to serve one purpose: to strengthen the will of our people and ensure total victory. Those who spread doubt are enemies of the state. Unity and belief in our cause will bring us triumph.</div>
+      </div>
+      <div class="source-col es">
+        <div class="source-col-label">🇲🇽 Español</div>
+        <div class="source-context">Contexto: Joseph Goebbels era el jefe del Ministerio de Propaganda de la Alemania Nazi. Controlaba todos los medios — periódicos, radio, cine y carteles — para moldear lo que los ciudadanos alemanes creían sobre la guerra, el gobierno y sus enemigos.</div>
+        <div class="source-body">Nosotros no obligamos al enemigo a declararnos la guerra — ellos lo eligieron. Ahora el pueblo alemán debe unirse como uno solo. No hay lugar para la duda ni la debilidad. Cada trabajador alemán en la fábrica, cada granjero en el campo, cada madre criando a sus hijos — todos ellos son soldados en esta guerra. La prensa, la radio y el cine alemanes existen para servir un único propósito: fortalecer la voluntad de nuestro pueblo y asegurar la victoria total. Los que siembran dudas son enemigos del estado. La unidad y la fe en nuestra causa nos traerán el triunfo.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="q14" class="question-block">
+    <div class="question-header">
+      <div class="question-lang en">
+        <div class="question-meta">Question 14 · DOK 2 · Standard 1.2.g</div>
+        <div class="question-stem">14. Using Sources G and H, which of the following BEST describes how both the United States and Nazi Germany used propaganda during WWII?</div>
+      </div>
+      <div class="question-lang es">
+        <div class="question-meta">Pregunta 14 · DOK 2 · Estándar 1.2.g</div>
+        <div class="question-stem">14. Usando las Fuentes G y H, ¿cuál describe MEJOR cómo tanto los Estados Unidos como la Alemania Nazi usaron la propaganda durante la Segunda Guerra Mundial?</div>
+      </div>
+    </div>
+    <div class="choices-section">
+      <div class="choices">
+        <button class="choice" onclick="answer(this,'q14',false)"><span class="choice-letter">A</span><span class="choice-text-en">Both governments told citizens the complete truth about the war so they could make informed decisions.<span class="choice-text-es">Ambos gobiernos dijeron a los ciudadanos la verdad completa sobre la guerra para que pudieran tomar decisiones informadas.</span></span></button>
+        <button class="choice" onclick="answer(this,'q14',true)"><span class="choice-letter">B</span><span class="choice-text-en">Both governments used messaging to unite citizens, demand sacrifice, and build support for the war effort.<span class="choice-text-es">Ambos gobiernos usaron mensajes para unir a los ciudadanos, exigir sacrificio y generar apoyo para el esfuerzo bélico.</span></span></button>
+        <button class="choice" onclick="answer(this,'q14',false)"><span class="choice-letter">C</span><span class="choice-text-en">Only Germany used propaganda — the United States relied on citizens volunteering without government encouragement.<span class="choice-text-es">Solo Alemania usó propaganda — los Estados Unidos dependían de ciudadanos que se ofrecían voluntariamente sin estímulo del gobierno.</span></span></button>
+        <button class="choice" onclick="answer(this,'q14',false)"><span class="choice-letter">D</span><span class="choice-text-en">Both governments tried to discourage citizens from participating in the war effort to protect civilian lives.<span class="choice-text-es">Ambos gobiernos intentaron desalentar a los ciudadanos de participar en el esfuerzo bélico para proteger vidas civiles.</span></span></button>
+      </div>
+      <div class="feedback" id="q14-feedback"></div>
+    </div>
+  </div>
+
+  <div id="q15" class="question-block">
+    <div class="question-header">
+      <div class="question-lang en">
+        <div class="question-meta">Question 15 · DOK 2 · Standard 1.2.h</div>
+        <div class="question-stem">15. According to Sources G and H, what was one key difference between American and Nazi German propaganda during WWII?</div>
+      </div>
+      <div class="question-lang es">
+        <div class="question-meta">Pregunta 15 · DOK 2 · Estándar 1.2.h</div>
+        <div class="question-stem">15. Según las Fuentes G y H, ¿cuál fue una diferencia clave entre la propaganda americana y la nazi alemana durante la Segunda Guerra Mundial?</div>
+      </div>
+    </div>
+    <div class="choices-section">
+      <div class="choices">
+        <button class="choice" onclick="answer(this,'q15',false)"><span class="choice-letter">A</span><span class="choice-text-en">The United States used propaganda but Germany did not, relying instead on military force alone.<span class="choice-text-es">Los Estados Unidos usaron propaganda pero Alemania no, dependiendo en cambio solo de la fuerza militar.</span></span></button>
+        <button class="choice" onclick="answer(this,'q15',false)"><span class="choice-letter">B</span><span class="choice-text-en">Germany encouraged open debate and free press, while the United States silenced opposing viewpoints.<span class="choice-text-es">Alemania fomentó el debate abierto y la prensa libre, mientras que los Estados Unidos silenciaron los puntos de vista contrarios.</span></span></button>
+        <button class="choice" onclick="answer(this,'q15',true)"><span class="choice-letter">C</span><span class="choice-text-en">Nazi propaganda threatened citizens who expressed doubt, while US messaging focused on shared sacrifice and unity without threatening punishment.<span class="choice-text-es">La propaganda nazi amenazaba a los ciudadanos que expresaban dudas, mientras que los mensajes de EE.UU. se centraban en el sacrificio compartido y la unidad sin amenazar con castigos.</span></span></button>
+        <button class="choice" onclick="answer(this,'q15',false)"><span class="choice-letter">D</span><span class="choice-text-en">Both governments used identical methods and messages to motivate their citizens during the war.<span class="choice-text-es">Ambos gobiernos usaron métodos y mensajes idénticos para motivar a sus ciudadanos durante la guerra.</span></span></button>
+      </div>
+      <div class="feedback" id="q15-feedback"></div>
+    </div>
+  </div>
+
+  <!-- ── SCORE SUMMARY ── -->
+  <div id="score-summary">
+    <h3>📊 Multiple Choice Score
+      <span>Puntuación de Opción Múltiple</span>
+    </h3>
+    <div class="score-display" id="score-pct">—</div>
+    <div class="score-fraction" id="score-frac">— / 15 correct · correctas</div>
+    <div id="score-band-label"></div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="submitAssessment()">✓ Submit &amp; Grade
+      <span>Enviar y Calificar</span>
+    </button>
+    <button class="btn btn-gold" onclick="generatePDF()">⬇ Save as PDF to Turn In
+      <span>Guardar como PDF para entregar</span>
+    </button>
+    <button class="btn btn-outline" id="reset-btn" onclick="resetAssessment()">↺ Reset / Reiniciar</button>
+  </div>
+
+  <!-- PERFORMANCE BANDS -->
+  <div class="section-divider" style="margin-top:16px;">
+    <span class="icon">📊</span>
+    <h2>Performance Bands / Niveles de Desempeño</h2>
+  </div>
+  <div class="bands-table">
+    <div class="band-cell a"><div class="grade">A — Exceeds</div><div class="pct">90%+</div></div>
+    <div class="band-cell b"><div class="grade">B — Meets</div><div class="pct">70%–89%</div></div>
+    <div class="band-cell c"><div class="grade">C — Approaching</div><div class="pct">50%–69%</div></div>
+    <div class="band-cell d"><div class="grade">D — Partial</div><div class="pct">26%–49%</div></div>
+    <div class="band-cell f"><div class="grade">F — Does Not Meet</div><div class="pct">0%–25%</div></div>
+  </div>
+
+  <p style="font-size:11px;color:#8a7f70;text-align:center;margin-top:24px;padding-bottom:20px;">
+    Unit 9: World War II CFA — Bilingual Edition &nbsp;·&nbsp; APS High School Social Studies &nbsp;·&nbsp; History Standard 1.2
+  </p>
+
+</div><!-- /page -->
+
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+var answers = {};
+var submitted = false;
+var totalQuestions = 15;
+var qIds = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12','q13','q14','q15'];
+var SAVE_KEY = 'wwii_cfa_bilingual_save';
+
+// ── LOCAL STORAGE ──────────────────────────────────────────────────────────
+function saveProgress() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      answers, submitted,
+      name:   document.getElementById('student-name').value,
+      date:   document.getElementById('student-date').value,
+      period: document.getElementById('student-period').value,
+      savedAt: new Date().toISOString()
+    }));
+  } catch(e) {}
+}
+
+function restoreProgress() {
+  try {
+    var raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return;
+    var state = JSON.parse(raw);
+    if (state.name)   document.getElementById('student-name').value   = state.name;
+    if (state.date)   document.getElementById('student-date').value   = state.date;
+    if (state.period) document.getElementById('student-period').value = state.period;
+
+    if (state.answers) {
+      Object.keys(state.answers).forEach(function(qId) {
+        var ans = state.answers[qId];
+        var block = document.getElementById(qId);
+        if (!block) return;
+        var choices = block.querySelectorAll('.choice');
+        var isCorrect = ans && (ans.correct !== undefined ? ans.correct : ans) === true;
+        var savedIndex = ans && ans.index !== undefined ? ans.index : -1;
+
+        if (state.submitted) {
+          choices.forEach(function(c) { c.disabled = true; });
+          if (isCorrect) {
+            block.classList.add('answered-correct');
+            choices.forEach(function(c) { if (c.getAttribute('onclick') && c.getAttribute('onclick').indexOf('true') !== -1) c.classList.add('selected-correct'); });
+            var fb = document.getElementById(qId + '-feedback');
+            fb.innerHTML = '✓ Correct! / ¡Correcto!';
+            fb.className = 'feedback show correct';
+          } else {
+            block.classList.add('answered-wrong');
+            choices.forEach(function(c) { if (c.getAttribute('onclick') && c.getAttribute('onclick').indexOf('true') !== -1) c.classList.add('reveal-correct'); });
+            if (savedIndex >= 0 && choices[savedIndex]) choices[savedIndex].classList.add('selected-wrong');
+            var fb = document.getElementById(qId + '-feedback');
+            fb.innerHTML = '✗ Incorrect / Incorrecto — correct answer highlighted · respuesta correcta resaltada';
+            fb.className = 'feedback show wrong';
+          }
+        } else {
+          if (savedIndex >= 0 && choices[savedIndex]) choices[savedIndex].classList.add('selected-pending');
+        }
+        answers[qId] = ans;
+      });
+    }
+
+    if (state.submitted) {
+      submitted = true;
+      var correct = getCorrectCount();
+      var pct = Math.round((correct / totalQuestions) * 100);
+      var summary = document.getElementById('score-summary');
+      summary.classList.add('show');
+      document.getElementById('score-pct').textContent = pct + '%';
+      document.getElementById('score-frac').textContent = correct + ' / ' + totalQuestions + ' correct · correctas';
+      var band = getBand(pct);
+      document.getElementById('score-band-label').innerHTML = '<span class="score-band ' + band.cls + '">' + band.label + '</span>';
+      document.getElementById('pdf-score-num').textContent = correct + ' / ' + totalQuestions + ' · ' + pct + '%';
+      document.getElementById('pdf-score-band').textContent = band.label;
+      var resetBtn = document.getElementById('reset-btn');
+      if (resetBtn) { resetBtn.disabled = true; resetBtn.style.opacity = '0.35'; resetBtn.style.cursor = 'not-allowed'; resetBtn.title = 'Cannot reset after submitting / No se puede reiniciar después de enviar'; }
+    }
+
+    updateProgress();
+    if (Object.keys(answers).length > 0) {
+      var saved = new Date(state.savedAt);
+      showBanner('🔄 Progress restored / Progreso restaurado — ' + saved.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}), 'info');
+    }
+  } catch(e) {}
+}
+
+function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch(e) {} }
+
+function showBanner(msg, type) {
+  var ex = document.getElementById('save-banner'); if (ex) ex.remove();
+  var b = document.createElement('div'); b.id = 'save-banner'; b.textContent = msg;
+  b.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#2c5282;color:white;padding:8px 20px;border-radius:20px;font-size:13px;font-weight:600;z-index:200;box-shadow:0 3px 10px rgba(0,0,0,.25);transition:opacity .4s;opacity:1';
+  document.body.appendChild(b);
+  setTimeout(function() { b.style.opacity='0'; setTimeout(function(){ if(b.parentNode) b.remove(); },400); }, 2500);
+}
+
+// ── ANSWER ─────────────────────────────────────────────────────────────────
+function answer(btn, qId, isCorrect) {
+  if (submitted) return;
+  var block = document.getElementById(qId);
+  var choices = block.querySelectorAll('.choice');
+  choices.forEach(function(c) { c.classList.remove('selected-pending'); });
+  btn.classList.add('selected-pending');
+  var choiceIndex = Array.prototype.indexOf.call(choices, btn);
+  answers[qId] = { correct: isCorrect, index: choiceIndex };
+  updateProgress();
+  saveProgress();
+}
+
+// ── PROGRESS ───────────────────────────────────────────────────────────────
+function getCorrectCount() {
+  return Object.values(answers).filter(function(a) { return a && (a === true || a.correct === true); }).length;
+}
+function updateProgress() {
+  var answered = Object.keys(answers).length;
+  var navScore = document.getElementById('nav-score');
+  if (submitted) {
+    navScore.textContent = getCorrectCount() + ' / ' + totalQuestions + ' correct · correctas';
+  } else {
+    navScore.textContent = answered + ' / ' + totalQuestions + ' answered · respondidas';
+  }
+  document.getElementById('progress-bar').style.width = ((answered / totalQuestions) * 100) + '%';
+}
+
+// ── SUBMIT ─────────────────────────────────────────────────────────────────
+function getBand(pct) {
+  if (pct >= 90) return { label: 'A — Exceeds Expectations / Supera las Expectativas', cls: 'band-a' };
+  if (pct >= 70) return { label: 'B — Meets Expectations / Cumple las Expectativas', cls: 'band-b' };
+  if (pct >= 50) return { label: 'C — Approaching / Acercándose', cls: 'band-c' };
+  if (pct >= 26) return { label: 'D — Partial / Parcial', cls: 'band-d' };
+  return { label: 'F — Does Not Meet / No Cumple', cls: 'band-f' };
+}
+
+function submitAssessment() {
+  submitted = true;
+  qIds.forEach(function(qId) {
+    var ans = answers[qId];
+    var wasCorrect = ans ? (ans.correct !== undefined ? ans.correct : ans) : undefined;
+    var block = document.getElementById(qId);
+    var choices = block.querySelectorAll('.choice');
+    choices.forEach(function(c) { c.disabled = true; c.classList.remove('selected-pending'); });
+    if (wasCorrect === true) {
+      block.classList.add('answered-correct');
+      choices.forEach(function(c) { if (c.getAttribute('onclick') && c.getAttribute('onclick').indexOf('true') !== -1) c.classList.add('selected-correct'); });
+      var fb = document.getElementById(qId + '-feedback');
+      fb.innerHTML = '✓ Correct! / ¡Correcto!';
+      fb.className = 'feedback show correct';
+    } else {
+      block.classList.add('answered-wrong');
+      choices.forEach(function(c) { if (c.getAttribute('onclick') && c.getAttribute('onclick').indexOf('true') !== -1) c.classList.add('reveal-correct'); });
+      var chosenIndex = ans ? ans.index : -1;
+      if (chosenIndex >= 0 && choices[chosenIndex]) choices[chosenIndex].classList.add('selected-wrong');
+      var fb = document.getElementById(qId + '-feedback');
+      fb.innerHTML = wasCorrect === false
+        ? '✗ Incorrect / Incorrecto — correct answer highlighted · respuesta correcta resaltada'
+        : '✗ Not answered / Sin respuesta — correct answer highlighted · respuesta correcta resaltada';
+      fb.className = 'feedback show wrong';
+      if (wasCorrect === undefined) answers[qId] = { correct: false, index: -1 };
+    }
+  });
+
+  var correct = getCorrectCount();
+  var pct = Math.round((correct / totalQuestions) * 100);
+  var band = getBand(pct);
+  var summary = document.getElementById('score-summary');
+  summary.classList.add('show');
+  document.getElementById('score-pct').textContent = pct + '%';
+  document.getElementById('score-frac').textContent = correct + ' / ' + totalQuestions + ' correct · correctas';
+  document.getElementById('score-band-label').innerHTML = '<span class="score-band ' + band.cls + '">' + band.label + '</span>';
+  document.getElementById('pdf-score-num').textContent = correct + ' / ' + totalQuestions + ' · ' + pct + '%';
+  document.getElementById('pdf-score-band').textContent = band.label;
+
+  updateProgress();
+  saveProgress();
+
+  // Lock reset permanently after submission
+  var resetBtn = document.getElementById('reset-btn');
+  if (resetBtn) { resetBtn.disabled = true; resetBtn.style.opacity = '0.35'; resetBtn.style.cursor = 'not-allowed'; resetBtn.title = 'Cannot reset after submitting / No se puede reiniciar después de enviar'; }
+
+  summary.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ── PDF ─────────────────────────────────────────────────────────────────────
+function generatePDF() {
+  var name = document.getElementById('student-name').value.trim();
+  if (!name) { alert('Please enter your name / Por favor escribe tu nombre'); document.getElementById('student-name').focus(); return; }
+  if (!submitted && !confirm('You have not submitted yet. Save PDF anyway?\n¿Aún no has enviado. ¿Guardar PDF de todas formas?')) return;
+  var orig = document.title;
+  document.title = 'WWII_CFA_Bilingual_' + name.replace(/\s+/g,'_');
+  window.print();
+  document.title = orig;
+}
+
+// ── RESET ───────────────────────────────────────────────────────────────────
+function resetAssessment() {
+  if (!confirm('Reset all answers?\n¿Reiniciar todas las respuestas?')) return;
+  answers = {}; submitted = false;
+  qIds.forEach(function(qId) {
+    var block = document.getElementById(qId);
+    block.classList.remove('answered-correct','answered-wrong');
+    block.querySelectorAll('.choice').forEach(function(c) { c.disabled = false; c.classList.remove('selected-correct','selected-wrong','reveal-correct','selected-pending'); });
+    var fb = document.getElementById(qId + '-feedback'); fb.className = 'feedback'; fb.textContent = '';
+  });
+  document.getElementById('score-summary').classList.remove('show');
+  clearSave();
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── SCROLL TO TOP ───────────────────────────────────────────────────────────
+window.addEventListener('scroll', function() {
+  document.getElementById('scroll-top').classList.toggle('visible', window.scrollY > 400);
+});
+
+// ── INIT ────────────────────────────────────────────────────────────────────
+document.getElementById('student-date').value = new Date().toLocaleDateString('en-US');
+['student-name','student-date','student-period'].forEach(function(id) {
+  document.getElementById(id).addEventListener('input', saveProgress);
+});
+restoreProgress();
+</script>
+</body>
+</html>
